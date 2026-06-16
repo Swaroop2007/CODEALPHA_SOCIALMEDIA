@@ -1,0 +1,39 @@
+<div class="container">
+
+  <h2>Customer Information</h2>
+
+  <form [formGroup]="customerForm">
+
+    <label>Name</label>
+    <input type="text" formControlName="name">
+
+    <label>Email</label>
+    <input type="email" formControlName="email">
+
+    <label>Status</label>
+    <select formControlName="status">
+      <option *ngFor="let s of statusOptions" [value]="s">
+        {{ s }}
+      </option>
+    </select>
+
+    <label>Department</label>
+    <select formControlName="department">
+      <option *ngFor="let d of departmentOptions" [value]="d">
+        {{ d }}
+      </option>
+    </select>
+
+    <div class="buttons">
+      <button type="button" (click)="save()">
+        Save
+      </button>
+
+      <button type="button" (click)="cancel()">
+        Cancel
+      </button>
+    </div>
+
+  </form>
+
+</div>
